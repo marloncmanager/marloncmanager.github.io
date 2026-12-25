@@ -45,12 +45,6 @@ nav a:not(.pill){text-decoration:none;font-weight:500;padding:12px 0}nav a:not(.
 .hey{font-size:clamp(20px,2.2vw,28px);font-weight:600;margin-bottom:14px}
 h1{font-size:clamp(54px,8.6vw,124px);line-height:.95;letter-spacing:-.05em}
 .fan{position:relative;height:clamp(420px,46vw,600px);perspective:1200px;align-self:end}
-.ph{position:absolute;left:50%;top:9%;width:clamp(150px,16.5vw,222px);aspect-ratio:9/17.2;margin-left:calc(clamp(150px,16.5vw,222px)/-2);padding:7px;border:0;border-radius:36px;background:#0d0504;box-shadow:0 40px 70px -20px #2a0508cc;transform:translate(calc(var(--x)*1% + var(--mx,0)*var(--d)*1px),calc(var(--y)*1% + var(--my,0)*var(--d)*1px)) rotate(calc(var(--r)*1deg + var(--mx,0)*2deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:open 1s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes open{from{transform:translate(0,45%) rotate(0)}}
-.ph span{display:block;height:100%;border-radius:29px;overflow:hidden;position:relative}
-.ph span{background:linear-gradient(165deg,#ff7a24,#ff5a14 45%,#f2440c)}
-.ph img{position:absolute;top:33%;height:auto;transform:translateY(-50%)}
-.st img{width:74%;left:9%}.hm img{width:82%;right:6%}
 .words{position:absolute;inset:78px 0 0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;pointer-events:none;user-select:none;color:#7a0a10;opacity:.17;mask:linear-gradient(#0000,#000 12% 74%,#0000 92%)}
 .words div{display:flex;width:max-content;animation:roll var(--t) linear infinite}.words div:nth-child(even){animation-direction:reverse}
 .words span{font-weight:800;font-size:clamp(38px,5.6vw,84px);line-height:1.12;letter-spacing:-.045em;white-space:nowrap;padding-right:.7em}
@@ -59,9 +53,12 @@ h1{font-size:clamp(54px,8.6vw,124px);line-height:.95;letter-spacing:-.05em}
 .serv{z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:22px 0 34px;position:relative}
 .serv a{text-decoration:none;font-weight:600;font-size:17px;padding:14px 0;border-top:2px solid #ffffff66;transition:border-color .2s}.serv a:hover{border-color:#fff}
 .serv small{display:block;font-size:14px;font-weight:500;color:#ffe3d6;margin-top:2px}
-.me1{position:absolute;left:50%;bottom:-23px;height:104%;aspect-ratio:728/1260;transform:translate(calc(-50% + var(--mx,0)*10px),0);transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 46px #5a0c12b0)}
-.me1 img{position:absolute;inset:0;width:100%;height:100%}
-@media(max-width:860px){.me1{bottom:0}.top{grid-template-columns:minmax(0,1fr);padding-top:44px}.fan{height:430px;margin-top:20px}.ph{width:148px;margin-left:-74px;top:5%}.st{--x:-76!important}.hm{--x:76!important}.ph img{top:27%}.st img{width:66%;left:7%}.serv{grid-template-columns:repeat(2,minmax(0,1fr));background:var(--wine);margin-inline:-20px;padding-inline:20px}nav{gap:18px}nav .x{display:none}}
+.me1{position:absolute;left:50%;bottom:-23px;height:106%;aspect-ratio:728/1260;transform:translate(calc(-50% + var(--mx,0)*10px),0);transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 46px #5a0c12b0)}
+.me1 img{position:absolute;inset:0;width:100%;height:100%}.me1 .duo1{transition:opacity .45s}
+.ig{position:absolute;left:50%;bottom:15%;display:flex;align-items:center;gap:10px;padding:12px 22px 12px 16px;border-radius:99px;background:#fff;color:#160500;font-weight:700;font-size:17px;white-space:nowrap;transform:translate(-50%,14px);opacity:0;transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)}.ig svg{width:26px;color:#e2231a}
+.me1:hover .duo1,.me1:focus-visible .duo1{opacity:0}.me1:hover .ig,.me1:focus-visible .ig{opacity:1;transform:translate(-50%,0)}
+@media(hover:none){.ig{opacity:1;transform:translate(-50%,0)}.me1:active .duo1{opacity:0}}
+@media(max-width:860px){.me1{bottom:0;height:98%}.top{grid-template-columns:minmax(0,1fr);padding-top:44px}.fan{height:430px;margin-top:20px}.serv{grid-template-columns:repeat(2,minmax(0,1fr));background:var(--wine);margin-inline:-20px;padding-inline:20px}nav{gap:18px}nav .x{display:none}}
 </style>
 <header class="hero" id="inicio">
 <div class="words" id="words" aria-hidden="true"></div>
@@ -70,9 +67,7 @@ h1{font-size:clamp(54px,8.6vw,124px);line-height:.95;letter-spacing:-.05em}
 <div class="top">
 <div><p class="hey">Hola, soy Marlon.</p><h1>Content Manager</h1></div>
 <div class="fan" id="fan">
-<button class="ph st" data-p="star" style="--x:-102;--y:4;--r:-12;--d:-14" aria-label="Ver el proyecto Star Producciones"><span><img src="img/logo-star-blanco.png" alt=""></span></button>
-<button class="ph hm" data-p="hospital" style="--x:97;--y:4;--r:12;--d:-14" aria-label="Ver el proyecto Hospital Metropolitano"><span><img src="img/logo-hm-blanco.png" alt=""></span></button>
-<div class="me1"><img src="img/foto-nat.webp" alt="Marlon Rodríguez, de traje y con los brazos cruzados" width="728" height="1260"></div>
+<a class="me1" href="https://www.instagram.com/marlon_cmanager/" target="_blank" rel="noopener" aria-label="Ver el Instagram de Marlon, @marlon_cmanager"><img src="img/foto-nat.webp" alt="Marlon Rodríguez, de traje y con los brazos cruzados" width="728" height="1260"><img class="duo1" src="img/foto-duo.webp" alt="" width="728" height="1260"><span class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>@marlon_cmanager</span></a>
 </div>
 </div>
 <div class="serv" aria-label="Servicios">
